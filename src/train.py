@@ -16,4 +16,17 @@ accuracy = accuracy_score(y_test, y_pred)
 print("Accuracy:", accuracy)
 model = DecisionTreeClassifier(max_depth=3, random_state=42)
 model.fit(X_train, y_train)
-...
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+import matplotlib.pyplot as plt
+cm = confusion_matrix(y_test, y_pred)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm)
+disp.plot()
+plt.savefig('../output/confusion_matrix.png')
+import joblib
+joblib.dump(model, 'trained_model.pkl')
+import joblib
+from sklearn.ensemble import RandomForestClassifier # Example model
+model = RandomForestClassifier ()
+model.fit(X_train, y_train)
+joblib.dump(model, 'my_awesome_model.pkl' )
+print("Model saved successfully!")
